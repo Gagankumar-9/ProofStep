@@ -2,7 +2,11 @@
 
 AI coding assistants routinely hand learners copy-paste implementations that bypass constraint analysis, asymptotic trade-offs, and invariant proofs. ProofStep enforces the opposite workflow: a server-locked four-stage Socratic reasoning studio that withholds implementation synthesis until the learner proves problem decomposition, strategy trade-offs, and adversarial edge-case resilience.
 
-**Live Demo:** _Deployed on Vercel — link updated upon deployment_
+| Resource | Link |
+| --- | --- |
+| **Live App (Vercel)** | [https://proof-step-five.vercel.app/](https://proof-step-five.vercel.app/) |
+| **Demo Video (YouTube, 2:59)** | [https://youtu.be/iFXD0xQEJhc](https://youtu.be/iFXD0xQEJhc) |
+| **GitHub Repository** | [https://github.com/Gagankumar-9/ProofStep](https://github.com/Gagankumar-9/ProofStep) |
 
 ---
 
@@ -158,7 +162,7 @@ npm run dev
   ```
 - **Verify a deployed production instance remotely:**
   ```bash
-  SMOKE_BASE_URL=https://your-deployment.vercel.app npm run smoke:live
+  SMOKE_BASE_URL=[https://your-deployment.vercel.app](https://your-deployment.vercel.app) npm run smoke:live
   ```
 
 ---
@@ -167,16 +171,16 @@ npm run dev
 
 1. Connect the repository to a Vercel project (`Framework Preset: Next.js`).
 2. Configure the following **Environment Variables** in Vercel Project Settings (Production & Preview):
-   - `AI_PROVIDER`: `adaption`
-   - `ADAPTION_API_KEY`: `<your Adaption Labs API key>`
-   - `ADAPTION_BASE_URL`: `https://api.prod.adaptionlabs.ai/api/v1`
-   - `ADAPTION_MODEL`: `gemma-4-31b-it`
-   - `GEMINI_API_KEY`: _(optional fallback key)_
-   - `GEMINI_MODEL`: `gemini-2.5-flash`
-   - `STAGE_TOKEN_SECRET`: `<freshly generated >= 32-char hex string; distinct from local>`
-   - `RATE_LIMIT_MAX_REQUESTS`: `30`
-   - `RATE_LIMIT_WINDOW_MS`: `60000`
-   - `NEXT_PUBLIC_SITE_URL`: `https://<your-vercel-domain>`
+  - `AI_PROVIDER`: `adaption`
+  - `ADAPTION_API_KEY`: `<your Adaption Labs API key>`
+  - `ADAPTION_BASE_URL`: `https://api.prod.adaptionlabs.ai/api/v1`
+  - `ADAPTION_MODEL`: `gemma-4-31b-it`
+  - `GEMINI_API_KEY`: _(optional fallback key)_
+  - `GEMINI_MODEL`: `gemini-2.5-flash`
+  - `STAGE_TOKEN_SECRET`: `<freshly generated >= 32-char hex string; distinct from local>`
+  - `RATE_LIMIT_MAX_REQUESTS`: `30`
+  - `RATE_LIMIT_WINDOW_MS`: `60000`
+  - `NEXT_PUBLIC_SITE_URL`: `https://<your-vercel-domain>`
 3. All AI-backed routes (`/api/coach`, `/api/edge-fuzz`, `/api/intake`) declare `export const maxDuration = 30;` and `export const runtime = "nodejs";` for serverless headroom.
 4. Once deployed, verify live endpoints end to end against production:
    ```bash
